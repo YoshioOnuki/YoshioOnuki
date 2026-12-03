@@ -104,6 +104,7 @@ export function terminal({ tema, variante, datos }) {
   const centro = (i) => r(yt + i * v.lh + v.lh / 2);
 
   const defs = [];
+  const reglas = [];
   const capas = [];
   let fila = 0;
   let t = INICIO;
@@ -132,20 +133,27 @@ export function terminal({ tema, variante, datos }) {
     const i = fila++;
     const tiempos = tecleo(bloque.comando);
     const empieza = t + ANTES_DE_TECLEAR;
-    const termina = empieza + tiempos[tiempos.length - 1];
-    const dur = r(termina - empieza + 0.01);
-    const claves = ['0', ...tiempos.map((s) => r(s / dur))].join(';');
-    const anchos = [0, ...tiempos.map((_, k) => r((k + 1) * cw))].join(';');
-    const posiciones = [x(4), ...tiempos.map((_, k) => r(x(4) + (k + 1) * cw))].join(';');
-    const clip = `t${id++}`;
+    const n = tiempos.length;
+    const tecleado = tiempos[n - 1];
+    const termina = empieza + tecleado;
+    const k = id++;
+
+    // Tecleo con keyframes CSS en saltos (step-end), uno por tecla. No se usa
+    // SMIL: Chrome lo congela mientras la imagen está fuera de pantalla y se
+    // desfasaría de las demás animaciones, que son CSS.
+    const pct = (s, total) => `${Math.round((s / total) * 100000) / 1000}%`;
+    reglas.push(
+      `@keyframes teclear${k} { 0% { transform: scaleX(0); } ${tiempos.map((s, j) => `${pct(s, tecleado)} { transform: scaleX(${Math.round(((j + 1) / n) * 10000) / 10000}); }`).join(' ')} }`,
+      `.teclear${k} { transform-box: fill-box; transform-origin: left center; animation: teclear${k} ${r(tecleado)}s step-end ${r(empieza)}s both; }`,
+      `@keyframes cursor${k} { 0% { transform: translateX(0); } ${tiempos.map((s, j) => `${pct(s, tecleado + ENTER)} { transform: translateX(${r((j + 1) * cw)}px); }`).join(' ')} 100% { transform: translateX(${r(n * cw)}px); opacity: 0; } }`,
+      `.cursor${k} { animation: cursor${k} ${r(tecleado + ENTER)}s step-end ${r(empieza)}s both; }`
+    );
 
     capas.push(`<g class="l" style="${aparece(t)}">${prompt(i)}</g>`);
-    defs.push(
-      `<clipPath id="${clip}"><rect x="${x(4)}" y="${yFila(i)}" width="0" height="${v.lh}"><animate attributeName="width" calcMode="discrete" values="${anchos}" keyTimes="${claves}" begin="${r(empieza)}s" dur="${dur}s" fill="freeze"/></rect></clipPath>`
-    );
-    capas.push(texto(4, i, bloque.comando, { clase: 't', extra: ` clip-path="url(#${clip})"` }));
+    defs.push(`<clipPath id="t${k}"><rect class="teclear${k}" x="${x(4)}" y="${yFila(i)}" width="${r(n * cw)}" height="${v.lh}"/></clipPath>`);
+    capas.push(texto(4, i, bloque.comando, { clase: 't', extra: ` clip-path="url(#t${k})"` }));
     capas.push(
-      `<rect class="l k" style="${aparece(t)}" x="${x(4)}" y="${r(yFila(i) + 3)}" width="${r(cw)}" height="${v.lh - 6}" fill="${c.acento}" fill-opacity="0.85"><animate attributeName="x" calcMode="discrete" values="${posiciones}" keyTimes="${claves}" begin="${r(empieza)}s" dur="${dur}s" fill="freeze"/><set attributeName="visibility" to="hidden" begin="${r(termina + ENTER)}s" fill="freeze"/></rect>`
+      `<g class="l k" style="${aparece(t)}"><rect class="cursor${k}" x="${x(4)}" y="${r(yFila(i) + 3)}" width="${r(cw)}" height="${v.lh - 6}" fill="${c.acento}" fill-opacity="0.85"/></g>`
     );
     t = termina + ENTER;
 
@@ -239,6 +247,7 @@ export function terminal({ tema, variante, datos }) {
     @keyframes linea { from { opacity: 0; transform: translateY(3px); } }
     @keyframes parpadeo { 50% { opacity: 0; } }
     @keyframes aparecer { from { opacity: 0; } }
+    ${reglas.join('\n    ')}
     @media (prefers-reduced-motion: reduce) {
       .v, .l, .c { animation: aparecer 200ms ease-out both; animation-delay: 0s !important; }
       .t { clip-path: none; }

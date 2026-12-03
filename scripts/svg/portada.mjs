@@ -113,7 +113,8 @@ export async function portada({ tema, variante }) {
       <stop offset="${v.fundido.desde}" stop-color="#fff" stop-opacity="${v.fundido.x2 ? 0 : 1}"/>
       <stop offset="${v.fundido.hasta}" stop-color="#fff" stop-opacity="${v.fundido.x2 ? 1 : 0}"/>
     </linearGradient>`,
-    `<clipPath id="barrido"><rect width="0" height="${H}"><animate attributeName="width" from="0" to="${W}" begin="${T.barrido[0]}s" dur="${T.barrido[1]}s" fill="freeze"/></rect></clipPath>`,
+    // El barrido es CSS, como todo lo demás: SMIL se congela con la imagen fuera de pantalla.
+    `<clipPath id="barrido"><rect class="barrido" width="${W}" height="${H}" style="${retraso(T.barrido[0])}"/></clipPath>`,
     `<mask id="revelado">
       <g clip-path="url(#barrido)"><rect width="${W}" height="${H}" fill="url(#fundido)"/></g>
       <rect class="rm" width="${W}" height="${H}" fill="url(#fundido)"/>
@@ -243,11 +244,13 @@ export async function portada({ tema, variante }) {
     .brillo { animation: aparecer 400ms ease-out both; }
     .encendido { animation: aparecer 350ms ease-out both; }
     .haz { animation: barrer ${T.barrido[1]}s linear both; }
+    .barrido { transform-box: fill-box; transform-origin: left center; animation: revelar ${T.barrido[1]}s linear both; }
     .rm { display: none; }
     @keyframes aparecer { from { opacity: 0; } }
     @keyframes subir { from { opacity: 0; transform: translateY(6px); } }
     @keyframes descifrar { to { transform: translateY(-${r(PASOS * lh)}px); } }
     @keyframes crecer { from { transform: scaleX(0); } }
+    @keyframes revelar { from { transform: scaleX(0); } }
     @keyframes brotar { from { opacity: 0; transform: scale(0.85); } }
     @keyframes trazar { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
     @keyframes pulsar { from { stroke-dashoffset: -1; } to { stroke-dashoffset: 0.1; } }
