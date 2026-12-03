@@ -1,7 +1,9 @@
 name: Imágenes del perfil
 
-# Genera la terminal (con la actividad del día), el stack y la serpiente de
-# contribuciones, y los publica en la rama `output`, de donde los lee el README.
+# Genera la portada, la terminal (con la actividad del día), los proyectos,
+# el stack, el contacto y la serpiente de contribuciones, y los publica en la
+# rama `output`, de donde los lee el README. Cada imagen trae su tema claro
+# y su tema oscuro.
 
 on:
   schedule:
@@ -29,7 +31,7 @@ jobs:
         with:
           node-version: 24
 
-      - name: Terminal y stack
+      - name: Portada, terminal, proyectos, stack y contacto
         run: node scripts/perfil.mjs dist
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -39,18 +41,18 @@ jobs:
         uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
         with:
           github_user_name: ${{ github.repository_owner }}
+          # Tema claro; scripts/serpiente.mjs le agrega el oscuro.
           outputs: |
-            dist/serpiente-claro.svg?color_snake=#1f2328&color_dots=#ebedf0,#f7d5cf,#f6a194,#f65847,#d21a11
-            dist/serpiente-oscuro.svg?palette=github-dark&color_snake=#e6edf3&color_dots=#161b22,#532620,#8c352b,#d83427,#f76d5c
+            dist/serpiente.svg?color_snake=#1f2328&color_dots=#ebedf0,#f7d5cf,#f6a194,#f65847,#d21a11
 
-      - name: Serpiente quieta con movimiento reducido
-        run: node scripts/movimiento-reducido.mjs dist/serpiente-claro.svg dist/serpiente-oscuro.svg
+      - name: Tema oscuro y movimiento reducido de la serpiente
+        run: node scripts/serpiente.mjs dist/serpiente.svg
 
       - name: Publicar en la rama output
         working-directory: dist
         run: |
           git init -q -b output
-          git add terminal-*.svg stack-*.svg serpiente-*.svg
+          git add portada*.svg terminal*.svg stack*.svg proyecto-*.svg contacto-*.svg serpiente.svg
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -q -m "chore(perfil): imágenes del $(date -u +%F)"
           git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
