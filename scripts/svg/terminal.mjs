@@ -17,11 +17,14 @@ const VARIANTES = {
 
 const RADIO = 10;
 const SUBIDA = 8; // la ventana entra subiendo; este aire abajo evita que se recorte
-const INICIO = 0.35; // la ventana ya se ve cuando aparece el primer prompt
-const ANTES_DE_TECLEAR = 0.3;
-const ENTER = 0.25; // pausa entre la última tecla y la salida
-const ENTRE_LINEAS = 0.055; // la salida llega como un flujo, no de golpe
-const ENTRE_COMANDOS = 0.35;
+// Toda la secuencia, parpadeo incluido, cabe en 5 s: así no hace falta un
+// control para pausarla (WCAG 2.2.2) y el contenido llega pronto.
+const INICIO = 0.25; // la ventana ya se ve cuando aparece el primer prompt
+const ANTES_DE_TECLEAR = 0.2;
+const ENTER = 0.2; // pausa entre la última tecla y la salida
+const ENTRE_LINEAS = 0.04; // la salida llega como un flujo, no de golpe
+const ENTRE_COMANDOS = 0.25;
+const PARPADEO = 0.8; // un solo parpadeo del cursor final
 
 const largo = (texto) => [...texto].length;
 
@@ -68,13 +71,13 @@ function contenido(movil, d) {
   ];
 }
 
-// Tiempos de cada tecla: entre 25 y 55 ms, con una pausa breve en los espacios.
+// Tiempos de cada tecla: entre 22 y 46 ms, con una pausa breve en los espacios.
 function tecleo(comando) {
   const siguiente = azar(comando);
   const tiempos = [];
   let t = 0;
   for (const letra of comando) {
-    t += 0.025 + siguiente() * 0.03 + (letra === ' ' ? 0.02 : 0);
+    t += 0.022 + siguiente() * 0.024 + (letra === ' ' ? 0.015 : 0);
     tiempos.push(t);
   }
   return tiempos;
@@ -193,12 +196,14 @@ export function terminal({ tema, variante, datos }) {
     t += ENTRE_COMANDOS;
   }
 
-  // Prompt final con el cursor parpadeando unos segundos.
+  // Prompt final con el cursor, que parpadea una vez y se queda.
   const i = fila++;
   capas.push(`<g class="l" style="${aparece(t)}">${prompt(i)}</g>`);
   capas.push(
-    `<rect class="c" style="animation-delay:${r(t)}s,${r(t + 0.3)}s" x="${x(4)}" y="${r(yFila(i) + 3)}" width="${r(cw)}" height="${v.lh - 6}" fill="${c.acento}" fill-opacity="0.85"/>`
+    `<rect class="c" style="animation-delay:${r(t)}s,${r(t + 0.1)}s" x="${x(4)}" y="${r(yFila(i) + 3)}" width="${r(cw)}" height="${v.lh - 6}" fill="${c.acento}" fill-opacity="0.85"/>`
   );
+
+  comprobar(t + 0.1 + PARPADEO <= 5, `la animación dura ${r(t + 0.1 + PARPADEO)} s y el tope es 5 s`);
 
   // Barra de título con la trama de kené, que se desvanece hacia la izquierda.
   const cyBarra = r(y0 + v.barra / 2);
@@ -233,9 +238,9 @@ export function terminal({ tema, variante, datos }) {
   <desc id="descripcion">php artisan make:developer YoshioOnuki crea al desarrollador; php artisan about muestra su nombre, rol, trabajo, ubicación, especialidad y su actividad en GitHub: ${esc(datos.total)} contribuciones en el último año, racha actual de ${esc(datos.rachaActual)} y racha más larga de ${esc(datos.rachaMax)}.</desc>
   <style>
     text { font-family: ${MONO}; font-size: ${v.fs}px; }
-    .v { animation: ventana 520ms ${SALIDA} both; }
+    .v { animation: ventana 400ms ${SALIDA} both; }
     .l { animation: linea 240ms ${SALIDA} both; }
-    .c { animation: linea 240ms ${SALIDA} both, parpadeo 1.1s steps(1, end) 4; }
+    .c { animation: linea 240ms ${SALIDA} both, parpadeo ${PARPADEO}s steps(1, end) 1; }
     @keyframes ventana { from { opacity: 0; transform: translateY(${SUBIDA}px); } }
     @keyframes linea { from { opacity: 0; transform: translateY(3px); } }
     @keyframes parpadeo { 50% { opacity: 0; } }
