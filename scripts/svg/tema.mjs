@@ -25,7 +25,8 @@ export const TEMAS = {
     elevado: '#151b23',
     vivo: '#73a0e2',
     pista: '#3d444d',
-    pistaEncendida: '#314664',
+    trazo: '#6e7681', // pistas antes de encenderse
+    pistaEncendida: '#73a0e2', // = vivo: contra el kené tiene que destacar
     chipBorde: '#656c76',
     tinte: 0.16,
     tarjeta: '#151b23',
@@ -53,7 +54,8 @@ export const TEMAS = {
     elevado: '#f6f8fa',
     vivo: '#215db3',
     pista: '#afb8c1',
-    pistaEncendida: '#a2bbdf',
+    trazo: '#8c959f', // pistas antes de encenderse
+    pistaEncendida: '#215db3', // = vivo: contra el kené tiene que destacar
     chipBorde: '#8c959f',
     tinte: 0.1,
     tarjeta: '#ffffff',

@@ -144,14 +144,14 @@ export async function portada({ tema, variante, sigla = SIGLA }) {
     const dibujo = T.pistas + k * 0.04;
     capas.push(
       // Contorno del color del fondo para que la pista se lea sobre el kené.
-      `<path class="pista" pathLength="1" d="${d}" fill="none" stroke="${c.lienzo}" stroke-width="6" stroke-linejoin="round" style="${retraso(dibujo)}"/>`,
-      `<path class="pista" pathLength="1" d="${d}" fill="none" stroke="${c.pista}" stroke-width="1.5" stroke-linejoin="round" style="${retraso(dibujo)}"/>`,
-      `<path class="encendido" d="${d}" fill="none" stroke="${c.pistaEncendida}" stroke-width="1.5" stroke-linejoin="round" style="${retraso(T.encender)}"/>`,
+      `<path class="pista" pathLength="1" d="${d}" fill="none" stroke="${c.lienzo}" stroke-width="7" stroke-linejoin="round" style="${retraso(dibujo)}"/>`,
+      `<path class="pista" pathLength="1" d="${d}" fill="none" stroke="${c.trazo}" stroke-width="2" stroke-linejoin="round" style="${retraso(dibujo)}"/>`,
+      `<path class="encendido" d="${d}" fill="none" stroke="${c.pistaEncendida}" stroke-width="2" stroke-linejoin="round" style="${retraso(T.encender)}"/>`,
       `<path class="pulso" pathLength="1" d="${d}" fill="none" stroke="${c.vivo}" stroke-width="2.5" style="${retraso(T.pulsos + k * 0.05)}"/>`
     );
     if (!sale) {
       capas.push(
-        `<circle class="via" cx="${fx}" cy="${fy}" r="3.5" fill="${c.lienzo}" stroke="${c.pista}" stroke-width="1.5" style="${retraso(dibujo + 0.45)}"/>`,
+        `<circle class="via" cx="${fx}" cy="${fy}" r="3.5" fill="${c.lienzo}" stroke="${c.trazo}" stroke-width="1.5" style="${retraso(dibujo + 0.45)}"/>`,
         `<circle class="encendido" cx="${fx}" cy="${fy}" r="3.5" fill="${c.lienzo}" stroke="${c.vivo}" stroke-width="1.5" style="${retraso(T.encender)}"/>`
       );
     }
