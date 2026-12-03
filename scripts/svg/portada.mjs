@@ -1,6 +1,6 @@
 // Portada del perfil, como un video corto: un barrido revela el kené del
-// SIGA, el nombre se descifra letra por letra y un procesador con las
-// iniciales se enciende cuando le llegan los pulsos de sus pistas.
+// SIGA, el nombre se descifra letra por letra y un procesador con el
+// símbolo de código se enciende cuando le llegan los pulsos de sus pistas.
 //
 // Toda la secuencia termina antes de 5 s (WCAG 2.2.2) y con movimiento
 // reducido se ve directamente el cuadro final.
@@ -74,6 +74,8 @@ const VARIANTES = {
 };
 
 const TECNOLOGIAS = ['php', 'laravel', 'livewire', 'mysql', 'alpinejs', 'tailwind'];
+// Lo que se lee dentro del procesador.
+export const SIGLA = '</>';
 const GLIFOS = '01<>/{}[]=+*#$%&?ABCDEFGHJKLMNPQRSTUVWXYZ';
 const PASOS = 6; // glifos al azar antes de la letra final
 
@@ -94,7 +96,7 @@ const T = {
   encender: 3.2,
 };
 
-export async function portada({ tema, variante }) {
+export async function portada({ tema, variante, sigla = SIGLA }) {
   const c = TEMAS[tema];
   const v = VARIANTES[variante];
   const { ancho: W, alto: H, franja: F } = v;
@@ -168,14 +170,16 @@ export async function portada({ tema, variante }) {
       `<rect x="${r(cx + m)}" y="${r(cy + p - 2)}" width="7" height="4" rx="1"/>`
     );
   }
-  const yoFs = tam * 0.32;
+  // Monoespaciada: la sigla cabe en el núcleo del chip (deja 14 px a cada lado).
+  const yoFs = Math.min(tam * 0.32, (tam - 28) / (0.6 * [...sigla].length));
+  const yoAncho = r(yoFs * 0.6 * [...sigla].length);
   capas.push(`<g class="s" style="${retraso(T.chip)}">
       <rect class="brillo" x="${r(cx - m)}" y="${r(cy - m)}" width="${tam}" height="${tam}" rx="16" fill="${c.vivo}" opacity="0.4" filter="url(#difuso)" style="${retraso(T.encender)}"/>
       <g fill="${c.chipBorde}">${pines.join('')}</g>
       <rect x="${r(cx - m)}" y="${r(cy - m)}" width="${tam}" height="${tam}" rx="${r(tam / 6)}" fill="${c.superficie}" stroke="${c.chipBorde}" stroke-width="1.5"/>
       <rect x="${r(cx - m + 10)}" y="${r(cy - m + 10)}" width="${tam - 20}" height="${tam - 20}" rx="${r(tam / 10)}" fill="none" stroke="${c.pista}"/>
-      <text class="mono" x="${cx}" y="${r(cy + yoFs * 0.36)}" text-anchor="middle" fill="${c.tenue}" style="font-size:${r(yoFs)}px;font-weight:700" textLength="${r(yoFs * 0.6 * 2)}" lengthAdjust="spacing">YO</text>
-      <text class="encendido mono" x="${cx}" y="${r(cy + yoFs * 0.36)}" text-anchor="middle" fill="${c.vivo}" style="font-size:${r(yoFs)}px;font-weight:700;${retraso(T.encender)}" textLength="${r(yoFs * 0.6 * 2)}" lengthAdjust="spacing">YO</text>
+      <text class="mono" x="${cx}" y="${r(cy + yoFs * 0.36)}" text-anchor="middle" fill="${c.tenue}" style="font-size:${r(yoFs)}px;font-weight:700" textLength="${yoAncho}" lengthAdjust="spacing">${esc(sigla)}</text>
+      <text class="encendido mono" x="${cx}" y="${r(cy + yoFs * 0.36)}" text-anchor="middle" fill="${c.vivo}" style="font-size:${r(yoFs)}px;font-weight:700;${retraso(T.encender)}" textLength="${yoAncho}" lengthAdjust="spacing">${esc(sigla)}</text>
     </g>`);
 
   // Texto: saludo, nombre que se descifra, barra, rol, línea y tecnologías.
@@ -228,7 +232,7 @@ export async function portada({ tema, variante }) {
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="titulo descripcion">
   <title id="titulo">Yoshio Onuki Navas, desarrollador de software</title>
-  <desc id="descripcion">Portada animada: el nombre se descifra letra por letra sobre el kené del SIGA de la UNIA y un procesador con las iniciales YO se enciende. Laravel, Livewire y bases de datos relacionales.</desc>
+  <desc id="descripcion">Portada animada: el nombre se descifra letra por letra sobre el kené del SIGA de la UNIA y un procesador con el símbolo de código se enciende. Laravel, Livewire y bases de datos relacionales.</desc>
   <!-- Kené del SIGA de la UNIA. Íconos: skillicons.dev (MIT) y Simple Icons (CC0). -->
   <style>
     text { font-family: ${MONO}; }
