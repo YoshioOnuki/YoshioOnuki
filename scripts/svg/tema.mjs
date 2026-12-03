@@ -13,10 +13,23 @@ export const TEMAS = {
     acento: '#ff2d20',
     info: '#1f6feb',
     infoTexto: '#ffffff',
-    kene: '#ff2d20',
-    keneOpacidad: 0.3,
+    franjaOpacidad: 0.55,
+    tramaOpacidad: 0.34,
     iconos: 'dark',
     fondoIcono: '#242938',
+    // Portada, tarjetas y contacto
+    lienzo: '#010409',
+    superficie: '#0d1117',
+    elevado: '#151b23',
+    vivo: '#ff2d20',
+    pista: '#3d444d',
+    pistaEncendida: '#73161a',
+    chipBorde: '#656c76',
+    tinte: 0.16,
+    tarjeta: '#151b23',
+    chip: '#0d1117',
+    exito: '#3fb950',
+    aviso: '#d29922',
   },
   claro: {
     ventana: '#ffffff',
@@ -28,10 +41,23 @@ export const TEMAS = {
     acento: '#d4251a',
     info: '#0969da',
     infoTexto: '#ffffff',
-    kene: '#ff2d20',
-    keneOpacidad: 0.22,
+    franjaOpacidad: 0.6,
+    tramaOpacidad: 0.3,
     iconos: 'light',
     fondoIcono: '#f4f2ed',
+    // Portada, tarjetas y contacto
+    lienzo: '#ffffff',
+    superficie: '#ffffff',
+    elevado: '#f6f8fa',
+    vivo: '#ff2d20',
+    pista: '#afb8c1',
+    pistaEncendida: '#ff9f98',
+    chipBorde: '#8c959f',
+    tinte: 0.1,
+    tarjeta: '#ffffff',
+    chip: '#f6f8fa',
+    exito: '#116329',
+    aviso: '#7d4e00',
   },
 };
 
@@ -40,3 +66,6 @@ export const SANS = '-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans",
 
 // Salida rápida y sin rebote, para entradas que se ven una sola vez.
 export const SALIDA = 'cubic-bezier(0.23, 1, 0.32, 1)';
+
+// Las pilas de fuentes llevan comillas: van en el <style> del SVG, nunca en un style en línea.
+export const FUENTES = `.sans { font-family: ${SANS}; } .mono { font-family: ${MONO}; }`;
