@@ -57,8 +57,9 @@ const VARIANTES = {
     linea: { y: 358, fs: 14, texto: 'Laravel, Livewire y bases de datos' },
     iconos: { y: 380, tam: 28 },
     chip: { cx: 179, cy: 98, tam: 72 },
-    // En el celular la trama va arriba, detrás del procesador.
-    fundido: { x2: 0, y2: 1, desde: 0.3, hasta: 0.58 },
+    // En el celular la trama va arriba, detrás del procesador, y se apaga
+    // antes del saludo para no cruzarse con texto pequeño.
+    fundido: { x2: 0, y2: 1, desde: 0.2, hasta: 0.36 },
     pistas: [
       [[215, 80], [240, 80], [256, 64], [358, 64]],
       [[215, 98], [358, 98]],

@@ -116,7 +116,7 @@ export function tarjeta({ proyecto: p, tema }) {
   const anchoSvg = w + SEPARACION;
   const altoSvg = alto + PIE;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${anchoSvg}" height="${altoSvg}" viewBox="0 0 ${anchoSvg} ${altoSvg}" role="img" aria-labelledby="titulo">
-  <title id="titulo">${esc(`${p.nombre}: ${p.descripcion} ${p.stack.join(', ')}.`)}</title>
+  <title id="titulo">${esc(`${p.nombre}. ${p.descripcion} ${p.stack.join(', ')}.`)}</title>
   <style>${FUENTES}</style>
   <rect x="0.5" y="0.5" width="${w - 1}" height="${alto - 1}" rx="12" fill="${c.tarjeta}" stroke="${c.borde}"/>
   ${capas.join('\n  ')}
