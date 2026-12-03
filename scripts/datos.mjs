@@ -90,11 +90,5 @@ export async function actividad(usuario, token) {
     total: numero.format(user.contributionsCollection.contributionCalendar.totalContributions),
     rachaActual: enDias(rachaActual),
     rachaMax: enDias(rachaMax),
-    actualizado: new Intl.DateTimeFormat('es-PE', {
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric',
-      timeZone: 'America/Lima',
-    }).format(ahora),
   };
 }
