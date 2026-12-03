@@ -9,10 +9,10 @@
 
 import { readFile, writeFile } from 'node:fs/promises';
 
-// Rampa en el rojo de Laravel (OKLCH, mismo tono); el primer color es el día sin actividad.
+// Rampa en el azul del perfil (OKLCH, tono 262); el primer color es el día sin actividad.
 const OSCURO = {
   vacio: '#161b22',
-  niveles: ['#161b22', '#532620', '#8c352b', '#d83427', '#f76d5c'],
+  niveles: ['#161b22', '#213459', '#325392', '#4a7ad5', '#7aa7f9'],
   serpiente: '#e6edf3',
 };
 
