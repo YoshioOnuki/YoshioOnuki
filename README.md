@@ -34,5 +34,3 @@ También he trabajado con Java, Spring Boot, Python, C++, SQL Server y WordPress
 ## Contacto
 
 <a href="https://www.linkedin.com/in/yoshio-onuki-navas/"><img alt="LinkedIn: in/yoshio-onuki-navas" src="https://raw.githubusercontent.com/YoshioOnuki/YoshioOnuki/output/contacto-linkedin.svg"></a><a href="mailto:onukinavas@gmail.com"><img alt="Correo: onukinavas@gmail.com" src="https://raw.githubusercontent.com/YoshioOnuki/YoshioOnuki/output/contacto-correo.svg"></a><a href="https://yoshioonuki.github.io/"><img alt="Portafolio: yoshioonuki.github.io" src="https://raw.githubusercontent.com/YoshioOnuki/YoshioOnuki/output/contacto-portafolio.svg"></a>
-
-*Transformando ideas en soluciones, una línea de código a la vez.*

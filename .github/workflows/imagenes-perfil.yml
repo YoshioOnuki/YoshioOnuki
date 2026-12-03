@@ -43,7 +43,7 @@ jobs:
           github_user_name: ${{ github.repository_owner }}
           # Tema claro; scripts/serpiente.mjs le agrega el oscuro.
           outputs: |
-            dist/serpiente.svg?color_snake=#1f2328&color_dots=#ebedf0,#f7d5cf,#f6a194,#f65847,#d21a11
+            dist/serpiente.svg?color_snake=#1f2328&color_dots=#ebedf0,#d7e5ff,#9bbeff,#5488ec,#285cc2
 
       - name: Tema oscuro y movimiento reducido de la serpiente
         run: node scripts/serpiente.mjs dist/serpiente.svg
