@@ -7,12 +7,13 @@
 
 import { TEMAS, MONO, SALIDA } from './tema.mjs';
 import { esc, r, azar } from './comun.mjs';
+import { patron } from './kene.mjs';
 
-// La ventana ocupa todo el ancho de la imagen para alinearse con el texto
-// del README: 86 columnas rinden casi 1:1 en los 846 px del perfil.
+// La ventana ocupa todo el ancho de la imagen. En escritorio mide 828 px,
+// como el resto de las piezas del perfil, para que todas compartan bordes.
 const VARIANTES = {
-  escritorio: { columnas: 86, barra: 40, padX: 28, padY: 20, fs: 15, lh: 22, titulo: 12.5 },
-  movil: { columnas: 43, barra: 34, padX: 16, padY: 16, fs: 15, lh: 22, titulo: 12 },
+  escritorio: { ancho: 828, columnas: 85, barra: 40, padY: 20, fs: 15, lh: 22, titulo: 12.5 },
+  movil: { ancho: 419, columnas: 43, barra: 34, padY: 16, fs: 15, lh: 22, titulo: 12 },
 };
 
 const RADIO = 10;
@@ -64,7 +65,6 @@ function contenido(movil, d) {
         fila('Contribuciones en el último año', d.total, 'Contribuciones (último año)'),
         fila('Racha actual', d.rachaActual),
         fila('Racha más larga', d.rachaMax),
-        fila('Actualizado', d.actualizado),
         { tipo: 'vacia' },
       ],
     },
@@ -87,7 +87,8 @@ export function terminal({ tema, variante, datos }) {
   const c = TEMAS[tema];
   const v = VARIANTES[variante];
   const cw = v.fs * 0.6;
-  const anchoVentana = v.columnas * cw + v.padX * 2;
+  const anchoVentana = v.ancho;
+  const padX = (v.ancho - v.columnas * cw) / 2;
   const bloques = contenido(variante === 'movil', datos);
   const filas = bloques.reduce((n, b) => n + 1 + b.salida.length, 0) + 1;
   const altoVentana = v.barra + v.padY * 2 + filas * v.lh;
@@ -95,7 +96,7 @@ export function terminal({ tema, variante, datos }) {
   const alto = altoVentana + SUBIDA;
   const x0 = 0;
   const y0 = 0;
-  const xt = x0 + v.padX;
+  const xt = x0 + padX;
   const yt = y0 + v.barra + v.padY;
   const x = (col) => r(xt + col * cw);
   const yFila = (i) => r(yt + i * v.lh);
@@ -103,6 +104,7 @@ export function terminal({ tema, variante, datos }) {
   const centro = (i) => r(yt + i * v.lh + v.lh / 2);
 
   const defs = [];
+  const reglas = [];
   const capas = [];
   let fila = 0;
   let t = INICIO;
@@ -131,20 +133,27 @@ export function terminal({ tema, variante, datos }) {
     const i = fila++;
     const tiempos = tecleo(bloque.comando);
     const empieza = t + ANTES_DE_TECLEAR;
-    const termina = empieza + tiempos[tiempos.length - 1];
-    const dur = r(termina - empieza + 0.01);
-    const claves = ['0', ...tiempos.map((s) => r(s / dur))].join(';');
-    const anchos = [0, ...tiempos.map((_, k) => r((k + 1) * cw))].join(';');
-    const posiciones = [x(4), ...tiempos.map((_, k) => r(x(4) + (k + 1) * cw))].join(';');
-    const clip = `t${id++}`;
+    const n = tiempos.length;
+    const tecleado = tiempos[n - 1];
+    const termina = empieza + tecleado;
+    const k = id++;
+
+    // Tecleo con keyframes CSS en saltos (step-end), uno por tecla. No se usa
+    // SMIL: Chrome lo congela mientras la imagen está fuera de pantalla y se
+    // desfasaría de las demás animaciones, que son CSS.
+    const pct = (s, total) => `${Math.round((s / total) * 100000) / 1000}%`;
+    reglas.push(
+      `@keyframes teclear${k} { 0% { transform: scaleX(0); } ${tiempos.map((s, j) => `${pct(s, tecleado)} { transform: scaleX(${Math.round(((j + 1) / n) * 10000) / 10000}); }`).join(' ')} }`,
+      `.teclear${k} { transform-box: fill-box; transform-origin: left center; animation: teclear${k} ${r(tecleado)}s step-end ${r(empieza)}s both; }`,
+      `@keyframes cursor${k} { 0% { transform: translateX(0); } ${tiempos.map((s, j) => `${pct(s, tecleado + ENTER)} { transform: translateX(${r((j + 1) * cw)}px); }`).join(' ')} 100% { transform: translateX(${r(n * cw)}px); opacity: 0; } }`,
+      `.cursor${k} { animation: cursor${k} ${r(tecleado + ENTER)}s step-end ${r(empieza)}s both; }`
+    );
 
     capas.push(`<g class="l" style="${aparece(t)}">${prompt(i)}</g>`);
-    defs.push(
-      `<clipPath id="${clip}"><rect x="${x(4)}" y="${yFila(i)}" width="0" height="${v.lh}"><animate attributeName="width" calcMode="discrete" values="${anchos}" keyTimes="${claves}" begin="${r(empieza)}s" dur="${dur}s" fill="freeze"/></rect></clipPath>`
-    );
-    capas.push(texto(4, i, bloque.comando, { clase: 't', extra: ` clip-path="url(#${clip})"` }));
+    defs.push(`<clipPath id="t${k}"><rect class="teclear${k}" x="${x(4)}" y="${yFila(i)}" width="${r(n * cw)}" height="${v.lh}"/></clipPath>`);
+    capas.push(texto(4, i, bloque.comando, { clase: 't', extra: ` clip-path="url(#t${k})"` }));
     capas.push(
-      `<rect class="l k" style="${aparece(t)}" x="${x(4)}" y="${r(yFila(i) + 3)}" width="${r(cw)}" height="${v.lh - 6}" fill="${c.acento}" fill-opacity="0.85"><animate attributeName="x" calcMode="discrete" values="${posiciones}" keyTimes="${claves}" begin="${r(empieza)}s" dur="${dur}s" fill="freeze"/><set attributeName="visibility" to="hidden" begin="${r(termina + ENTER)}s" fill="freeze"/></rect>`
+      `<g class="l k" style="${aparece(t)}"><rect class="cursor${k}" x="${x(4)}" y="${r(yFila(i) + 3)}" width="${r(cw)}" height="${v.lh - 6}" fill="${c.acento}" fill-opacity="0.85"/></g>`
     );
     t = termina + ENTER;
 
@@ -205,13 +214,13 @@ export function terminal({ tema, variante, datos }) {
 
   comprobar(t + 0.1 + PARPADEO <= 5, `la animación dura ${r(t + 0.1 + PARPADEO)} s y el tope es 5 s`);
 
-  // Barra de título con la trama de kené, que se desvanece hacia la izquierda.
+  // Barra de título con la franja de kené del SIGA, que se desvanece hacia el título.
   const cyBarra = r(y0 + v.barra / 2);
   const ventana = `
   <rect x="${x0}" y="${y0}" width="${r(anchoVentana)}" height="${r(altoVentana)}" rx="${RADIO}" fill="${c.ventana}"/>
   <g clip-path="url(#marco)">
     <rect x="${x0}" y="${y0}" width="${r(anchoVentana)}" height="${v.barra}" fill="${c.barra}"/>
-    <rect x="${x0}" y="${y0}" width="${r(anchoVentana)}" height="${v.barra}" fill="url(#kene)" mask="url(#desvanecer)" opacity="${c.keneOpacidad}"/>
+    <rect x="${x0}" y="${y0}" width="${r(anchoVentana)}" height="${v.barra}" fill="url(#kene)" mask="url(#desvanecer)" opacity="${c.franjaOpacidad}"/>
     <rect x="${x0}" y="${r(y0 + v.barra - 1)}" width="${r(anchoVentana)}" height="1" fill="${c.borde}"/>
   </g>
   <rect x="${r(x0 + 0.5)}" y="${r(y0 + 0.5)}" width="${r(anchoVentana - 1)}" height="${r(altoVentana - 1)}" rx="${RADIO - 0.5}" fill="none" stroke="${c.borde}"/>
@@ -219,16 +228,9 @@ export function terminal({ tema, variante, datos }) {
   <text x="${r(x0 + anchoVentana / 2)}" y="${r(cyBarra + v.titulo * 0.35)}" text-anchor="middle" fill="${c.tenue}" style="font-size:${v.titulo}px">yoshio@pucallpa: ~</text>`;
 
   const kene = `
-    <pattern id="kene" width="24" height="24" patternUnits="userSpaceOnUse" x="${x0}" y="${r(y0 + (v.barra - 24) / 2)}">
-      <g fill="none" stroke="${c.kene}" stroke-linecap="square">
-        <path stroke-width="1.6" d="M11 3H13V5H15V7H17V9H19V11H21V13H19V15H17V17H15V19H13V21H11V19H9V17H7V15H5V13H3V11H5V9H7V7H9V5H11Z"/>
-        <path stroke-width="1" d="M11 7H13V9H15V11H17V13H15V15H13V17H11V15H9V13H7V11H9V9H11Z"/>
-        <path stroke-width="1.6" d="M12 0V3M12 21V24M0 12H3M21 12H24"/>
-      </g>
-      <rect x="11" y="11" width="2" height="2" fill="${c.kene}"/>
-    </pattern>
+    ${patron('kene', `franja-${tema}`, { alto: v.barra - 1, x: x0, y: y0 })}
     <linearGradient id="fundido" x1="0" x2="1" y1="0" y2="0">
-      <stop offset="0.6" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.58" stop-color="#fff" stop-opacity="0"/>
       <stop offset="1" stop-color="#fff"/>
     </linearGradient>
     <mask id="desvanecer"><rect x="${x0}" y="${y0}" width="${r(anchoVentana)}" height="${v.barra}" fill="url(#fundido)"/></mask>`;
@@ -245,6 +247,7 @@ export function terminal({ tema, variante, datos }) {
     @keyframes linea { from { opacity: 0; transform: translateY(3px); } }
     @keyframes parpadeo { 50% { opacity: 0; } }
     @keyframes aparecer { from { opacity: 0; } }
+    ${reglas.join('\n    ')}
     @media (prefers-reduced-motion: reduce) {
       .v, .l, .c { animation: aparecer 200ms ease-out both; animation-delay: 0s !important; }
       .t { clip-path: none; }
