@@ -16,14 +16,15 @@ const OSCURO = {
   serpiente: '#e6edf3',
 };
 
-const REGLAS = `<style>
+const MARCA = '/* scripts/serpiente.mjs */';
+const REGLAS = `<style>${MARCA}
 @media (prefers-color-scheme: dark) { :root { --ce: ${OSCURO.vacio}; --cs: ${OSCURO.serpiente}; ${OSCURO.niveles.map((c, i) => `--c${i}: ${c};`).join(' ')} } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 </style>`;
 
 for (const archivo of process.argv.slice(2)) {
   const svg = await readFile(archivo, 'utf8');
-  if (svg.includes('prefers-reduced-motion')) continue;
+  if (svg.includes(MARCA)) continue;
   if (!/--ce:/.test(svg) || !/--c4:/.test(svg)) throw new Error(`${archivo}: snk ya no usa --ce y --c0…--c4; revisar los colores del tema oscuro`);
   if (!/<\/svg>\s*$/.test(svg)) throw new Error(`${archivo} no termina en </svg>`);
   await writeFile(archivo, svg.replace(/<\/svg>\s*$/, `${REGLAS}</svg>\n`));
