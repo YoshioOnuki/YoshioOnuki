@@ -1,7 +1,8 @@
 // Colores, fuentes y curvas compartidos por todas las imágenes del perfil.
-// El acento es un azul de tono 262 en OKLCH (entre cobalto e índigo): en el
-// tema claro, oscuro para el texto (6.2:1 sobre blanco); en el oscuro, claro
-// (7.7:1 sobre las tarjetas). «vivo» es el mismo azul para formas y brillos.
+// El acento es un azul medianoche de tono 258 en OKLCH: en el tema claro,
+// profundo para el texto (9:1 sobre blanco); en el oscuro, un azul suave
+// (9.3:1 sobre las tarjetas). Se aparta a propósito del azul de los enlaces
+// de GitHub. «vivo» es el mismo azul para formas y brillos.
 
 export const TEMAS = {
   oscuro: {
@@ -11,8 +12,8 @@ export const TEMAS = {
     texto: '#e6edf3',
     tenue: '#9198a1',
     puntos: '#3d444d',
-    acento: '#81adff',
-    info: '#285cc2',
+    acento: '#9ec0f2',
+    info: '#1b488a',
     infoTexto: '#ffffff',
     franjaOpacidad: 0.55,
     tramaOpacidad: 0.34,
@@ -22,9 +23,9 @@ export const TEMAS = {
     lienzo: '#010409',
     superficie: '#0d1117',
     elevado: '#151b23',
-    vivo: '#5c94ff',
+    vivo: '#73a0e2',
     pista: '#3d444d',
-    pistaEncendida: '#274070',
+    pistaEncendida: '#314664',
     chipBorde: '#656c76',
     tinte: 0.16,
     tarjeta: '#151b23',
@@ -39,8 +40,8 @@ export const TEMAS = {
     texto: '#1f2328',
     tenue: '#59636e',
     puntos: '#c5ccd3',
-    acento: '#285cc2',
-    info: '#285cc2',
+    acento: '#1b488a',
+    info: '#1b488a',
     infoTexto: '#ffffff',
     franjaOpacidad: 0.6,
     tramaOpacidad: 0.3,
@@ -50,9 +51,9 @@ export const TEMAS = {
     lienzo: '#ffffff',
     superficie: '#ffffff',
     elevado: '#f6f8fa',
-    vivo: '#306ce2',
+    vivo: '#215db3',
     pista: '#afb8c1',
-    pistaEncendida: '#a8c1f3',
+    pistaEncendida: '#a2bbdf',
     chipBorde: '#8c959f',
     tinte: 0.1,
     tarjeta: '#ffffff',

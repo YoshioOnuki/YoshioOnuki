@@ -9,10 +9,10 @@
 
 import { readFile, writeFile } from 'node:fs/promises';
 
-// Rampa en el azul del perfil (OKLCH, tono 262); el primer color es el día sin actividad.
+// Rampa en el azul medianoche del perfil (OKLCH, tono 258); el primer color es el día sin actividad.
 const OSCURO = {
   vacio: '#161b22',
-  niveles: ['#161b22', '#213459', '#325392', '#4a7ad5', '#7aa7f9'],
+  niveles: ['#161b22', '#21334f', '#345381', '#527bb8', '#8bb3ed'],
   serpiente: '#e6edf3',
 };
 
