@@ -84,9 +84,11 @@ export function tarjeta({ proyecto: p, tema }) {
   });
   y += LINEAS * DESC.lh - DESC.lh;
 
-  // Tecnologías, en monoespaciada para que cada chip mida exacto.
+  // Tecnologías, en monoespaciada para que cada chip mida exacto. El aire
+  // se mide desde la última línea reservada: con tres líneas escritas, las
+  // tecnologías no quedan pegadas a la descripción.
   let cx = PAD;
-  let cy = y + 16;
+  let cy = y + 24;
   const cwChip = CHIP.fs * 0.6;
   for (const tec of p.stack) {
     const ancho = tec.length * cwChip + 16;
