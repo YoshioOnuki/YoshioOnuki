@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="249" viewBox="0 0 420 249" role="img" aria-labelledby="titulo">
+  <title id="titulo">SIEPG. Admisión, matrícula, pagos y notas de la Escuela de Posgrado de la UNU, con módulos para estudiantes, docentes, coordinadores y contabilidad. Laravel 10, Livewire 2, PHP 8.1.</title>
+  
+  <style>.tema-oscuro { display: none; } @media (prefers-color-scheme: dark) { .tema-claro { display: none; } .tema-oscuro { display: inline; } }</style>
+  <style>.sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; } .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }</style>
+  <g class="tema-claro">
+  
+  
+  <rect x="0.5" y="0.5" width="407" height="232" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+  <rect x="20" y="20" width="40" height="40" rx="10" fill="#215db3" fill-opacity="0.1"/>
+  <path transform="translate(29 29) scale(0.9166666666666666)" d="M22 9.5 12 4.5 2 9.5l10 5 10-5zM6 11.5V16c0 1.6 2.7 3 6 3s6-1.4 6-3v-4.5M22 9.5V15" fill="none" stroke="#1b488a" stroke-width="1.9090909090909092" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="sans" x="72" y="38" fill="#1f2328" style="font-size:18px;font-weight:700">SIEPG</text>
+  <text class="sans" x="72" y="58" fill="#59636e" style="font-size:13px">Posgrado UNU, 2023–2024, en equipo</text>
+  <text class="sans" x="20" y="90" fill="#59636e" style="font-size:14px">Admisión, matrícula, pagos y notas de la Escuela de</text>
+  <text class="sans" x="20" y="110" fill="#59636e" style="font-size:14px">Posgrado de la UNU, con módulos para estudiantes,</text>
+  <text class="sans" x="20" y="130" fill="#59636e" style="font-size:14px">docentes, coordinadores y contabilidad.</text>
+  <rect x="20" y="154" width="85" height="24" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text class="mono" x="28" y="170" fill="#59636e" textLength="69" lengthAdjust="spacing" style="font-size:11.5px">Laravel 10</text>
+  <rect x="111" y="154" width="85" height="24" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text class="mono" x="119" y="170" fill="#59636e" textLength="69" lengthAdjust="spacing" style="font-size:11.5px">Livewire 2</text>
+  <rect x="202" y="154" width="64.3" height="24" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text class="mono" x="210" y="170" fill="#59636e" textLength="48.3" lengthAdjust="spacing" style="font-size:11.5px">PHP 8.1</text>
+  <rect x="20" y="194" width="368" height="1" fill="#d0d7de"/>
+  <text class="mono" x="20" y="218" fill="#1b488a" textLength="172.8" lengthAdjust="spacing" style="font-size:12px">github.com/soujamt/siepg</text>
+  <path transform="translate(196.8 208) scale(0.5)" d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="#1b488a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+  <g class="tema-oscuro">
+  
+  
+  <rect x="0.5" y="0.5" width="407" height="232" rx="12" fill="#151b23" stroke="#30363d"/>
+  <rect x="20" y="20" width="40" height="40" rx="10" fill="#73a0e2" fill-opacity="0.16"/>
+  <path transform="translate(29 29) scale(0.9166666666666666)" d="M22 9.5 12 4.5 2 9.5l10 5 10-5zM6 11.5V16c0 1.6 2.7 3 6 3s6-1.4 6-3v-4.5M22 9.5V15" fill="none" stroke="#9ec0f2" stroke-width="1.9090909090909092" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="sans" x="72" y="38" fill="#e6edf3" style="font-size:18px;font-weight:700">SIEPG</text>
+  <text class="sans" x="72" y="58" fill="#9198a1" style="font-size:13px">Posgrado UNU, 2023–2024, en equipo</text>
+  <text class="sans" x="20" y="90" fill="#9198a1" style="font-size:14px">Admisión, matrícula, pagos y notas de la Escuela de</text>
+  <text class="sans" x="20" y="110" fill="#9198a1" style="font-size:14px">Posgrado de la UNU, con módulos para estudiantes,</text>
+  <text class="sans" x="20" y="130" fill="#9198a1" style="font-size:14px">docentes, coordinadores y contabilidad.</text>
+  <rect x="20" y="154" width="85" height="24" rx="6" fill="#0d1117" stroke="#30363d"/>
+  <text class="mono" x="28" y="170" fill="#9198a1" textLength="69" lengthAdjust="spacing" style="font-size:11.5px">Laravel 10</text>
+  <rect x="111" y="154" width="85" height="24" rx="6" fill="#0d1117" stroke="#30363d"/>
+  <text class="mono" x="119" y="170" fill="#9198a1" textLength="69" lengthAdjust="spacing" style="font-size:11.5px">Livewire 2</text>
+  <rect x="202" y="154" width="64.3" height="24" rx="6" fill="#0d1117" stroke="#30363d"/>
+  <text class="mono" x="210" y="170" fill="#9198a1" textLength="48.3" lengthAdjust="spacing" style="font-size:11.5px">PHP 8.1</text>
+  <rect x="20" y="194" width="368" height="1" fill="#30363d"/>
+  <text class="mono" x="20" y="218" fill="#9ec0f2" textLength="172.8" lengthAdjust="spacing" style="font-size:12px">github.com/soujamt/siepg</text>
+  <path transform="translate(196.8 208) scale(0.5)" d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="#9ec0f2" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>
