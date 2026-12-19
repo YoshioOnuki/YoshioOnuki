@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="70" viewBox="0 0 280 70" role="img" aria-labelledby="titulo">
+  <title id="titulo">Portafolio: yoshioonuki.github.io</title>
+  
+  <style>.tema-oscuro { display: none; } @media (prefers-color-scheme: dark) { .tema-claro { display: none; } .tema-oscuro { display: inline; } }</style>
+  <style>.sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; } .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }</style>
+  <g class="tema-claro">
+  
+  
+  <rect x="0.5" y="0.5" width="267" height="59" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+  <rect x="14" y="14" width="32" height="32" rx="8" fill="#215db3" fill-opacity="0.1"/>
+  <path transform="translate(23 21) scale(0.75)" d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20" fill="none" stroke="#1b488a" stroke-width="2.3333333333333335" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="sans" x="60" y="27" fill="#1f2328" style="font-size:13.5px;font-weight:600">Portafolio</text>
+  <text class="mono" x="60" y="45" fill="#59636e" textLength="144.9" lengthAdjust="spacing" style="font-size:11.5px">yoshioonuki.github.io</text>
+  <path transform="translate(238 23) scale(0.5833333333333334)" d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="#59636e" stroke-width="2.742857142857143" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+  <g class="tema-oscuro">
+  
+  
+  <rect x="0.5" y="0.5" width="267" height="59" rx="12" fill="#151b23" stroke="#30363d"/>
+  <rect x="14" y="14" width="32" height="32" rx="8" fill="#73a0e2" fill-opacity="0.16"/>
+  <path transform="translate(23 21) scale(0.75)" d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20" fill="none" stroke="#9ec0f2" stroke-width="2.3333333333333335" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="sans" x="60" y="27" fill="#e6edf3" style="font-size:13.5px;font-weight:600">Portafolio</text>
+  <text class="mono" x="60" y="45" fill="#9198a1" textLength="144.9" lengthAdjust="spacing" style="font-size:11.5px">yoshioonuki.github.io</text>
+  <path transform="translate(238 23) scale(0.5833333333333334)" d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="#9198a1" stroke-width="2.742857142857143" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>
