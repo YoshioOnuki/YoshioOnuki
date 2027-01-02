@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="249" viewBox="0 0 420 249" role="img" aria-labelledby="titulo">
+  <title id="titulo">SARA. ERP universitario: admisión, CEPRE, gestión académica, caja, comedor y recursos humanos, cada uno con su base de datos. Despliegue automático. Laravel 12, Livewire 3, PHP 8.2, MariaDB.</title>
+  
+  <style>.tema-oscuro { display: none; } @media (prefers-color-scheme: dark) { .tema-claro { display: none; } .tema-oscuro { display: inline; } }</style>
+  <style>.sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; } .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }</style>
+  <g class="tema-claro">
+  
+  
+  <rect x="0.5" y="0.5" width="407" height="232" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+  <rect x="20" y="20" width="40" height="40" rx="10" fill="#215db3" fill-opacity="0.1"/>
+  <path transform="translate(29 29) scale(0.9166666666666666)" d="M4 5.5a8 3 0 1 0 16 0 8 3 0 1 0-16 0zM4 5.5v13a8 3 0 0 0 16 0v-13M4 12a8 3 0 0 0 16 0" fill="none" stroke="#1b488a" stroke-width="1.9090909090909092" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="sans" x="72" y="38" fill="#1f2328" style="font-size:18px;font-weight:700">SARA</text>
+  <text class="sans" x="72" y="58" fill="#59636e" style="font-size:13px">UNIA, 2025–2026, en equipo</text>
+  <rect x="270.2" y="22" width="117.8" height="24" rx="12" fill="#116329" fill-opacity="0.1"/>
+  <circle cx="283.2" cy="34" r="3" fill="#116329"/>
+  <text class="mono" x="292.2" y="38" fill="#116329" textLength="85.8" lengthAdjust="spacing" style="font-size:11px;font-weight:600">En producción</text>
+  <text class="sans" x="20" y="90" fill="#59636e" style="font-size:14px">ERP universitario: admisión, CEPRE, gestión</text>
+  <text class="sans" x="20" y="110" fill="#59636e" style="font-size:14px">académica, caja, comedor y recursos humanos, cada</text>
+  <text class="sans" x="20" y="130" fill="#59636e" style="font-size:14px">uno con su base de datos. Despliegue automático.</text>
+  <rect x="20" y="154" width="85" height="24" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text class="mono" x="28" y="170" fill="#59636e" textLength="69" lengthAdjust="spacing" style="font-size:11.5px">Laravel 12</text>
+  <rect x="111" y="154" width="85" height="24" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text class="mono" x="119" y="170" fill="#59636e" textLength="69" lengthAdjust="spacing" style="font-size:11.5px">Livewire 3</text>
+  <rect x="202" y="154" width="64.3" height="24" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text class="mono" x="210" y="170" fill="#59636e" textLength="48.3" lengthAdjust="spacing" style="font-size:11.5px">PHP 8.2</text>
+  <rect x="272.3" y="154" width="64.3" height="24" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text class="mono" x="280.3" y="170" fill="#59636e" textLength="48.3" lengthAdjust="spacing" style="font-size:11.5px">MariaDB</text>
+  <rect x="20" y="194" width="368" height="1" fill="#d0d7de"/>
+  <text class="mono" x="20" y="218" fill="#1b488a" textLength="115.2" lengthAdjust="spacing" style="font-size:12px">sara.unia.edu.pe</text>
+  <path transform="translate(139.2 208) scale(0.5)" d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="#1b488a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+  <g class="tema-oscuro">
+  
+  
+  <rect x="0.5" y="0.5" width="407" height="232" rx="12" fill="#151b23" stroke="#30363d"/>
+  <rect x="20" y="20" width="40" height="40" rx="10" fill="#73a0e2" fill-opacity="0.16"/>
+  <path transform="translate(29 29) scale(0.9166666666666666)" d="M4 5.5a8 3 0 1 0 16 0 8 3 0 1 0-16 0zM4 5.5v13a8 3 0 0 0 16 0v-13M4 12a8 3 0 0 0 16 0" fill="none" stroke="#9ec0f2" stroke-width="1.9090909090909092" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="sans" x="72" y="38" fill="#e6edf3" style="font-size:18px;font-weight:700">SARA</text>
+  <text class="sans" x="72" y="58" fill="#9198a1" style="font-size:13px">UNIA, 2025–2026, en equipo</text>
+  <rect x="270.2" y="22" width="117.8" height="24" rx="12" fill="#3fb950" fill-opacity="0.16"/>
+  <circle cx="283.2" cy="34" r="3" fill="#3fb950"/>
+  <text class="mono" x="292.2" y="38" fill="#3fb950" textLength="85.8" lengthAdjust="spacing" style="font-size:11px;font-weight:600">En producción</text>
+  <text class="sans" x="20" y="90" fill="#9198a1" style="font-size:14px">ERP universitario: admisión, CEPRE, gestión</text>
+  <text class="sans" x="20" y="110" fill="#9198a1" style="font-size:14px">académica, caja, comedor y recursos humanos, cada</text>
+  <text class="sans" x="20" y="130" fill="#9198a1" style="font-size:14px">uno con su base de datos. Despliegue automático.</text>
+  <rect x="20" y="154" width="85" height="24" rx="6" fill="#0d1117" stroke="#30363d"/>
+  <text class="mono" x="28" y="170" fill="#9198a1" textLength="69" lengthAdjust="spacing" style="font-size:11.5px">Laravel 12</text>
+  <rect x="111" y="154" width="85" height="24" rx="6" fill="#0d1117" stroke="#30363d"/>
+  <text class="mono" x="119" y="170" fill="#9198a1" textLength="69" lengthAdjust="spacing" style="font-size:11.5px">Livewire 3</text>
+  <rect x="202" y="154" width="64.3" height="24" rx="6" fill="#0d1117" stroke="#30363d"/>
+  <text class="mono" x="210" y="170" fill="#9198a1" textLength="48.3" lengthAdjust="spacing" style="font-size:11.5px">PHP 8.2</text>
+  <rect x="272.3" y="154" width="64.3" height="24" rx="6" fill="#0d1117" stroke="#30363d"/>
+  <text class="mono" x="280.3" y="170" fill="#9198a1" textLength="48.3" lengthAdjust="spacing" style="font-size:11.5px">MariaDB</text>
+  <rect x="20" y="194" width="368" height="1" fill="#30363d"/>
+  <text class="mono" x="20" y="218" fill="#9ec0f2" textLength="115.2" lengthAdjust="spacing" style="font-size:12px">sara.unia.edu.pe</text>
+  <path transform="translate(139.2 208) scale(0.5)" d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="#9ec0f2" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>
